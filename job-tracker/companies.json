@@ -1,0 +1,32 @@
+{
+  "_comment": "ATS mapping for job tracker. ats_type is one of: greenhouse, lever, ashby, manual. 'manual' means no standard public ATS API was found (Workday, SmartRecruiters, Trakstar, or fully custom) - these are skipped by pull_jobs.py and listed in the run log so they can be revisited. 'verified' is false for a couple of best-guess tokens that could not be confirmed against the live API from the environment this file was built in (no outbound access to ATS domains) - pull_jobs.py will log a clear error if a token is wrong so it can be fixed.",
+  "companies": [
+    { "name": "GitLab", "ats_type": "greenhouse", "board_token": "gitlab", "careers_url": "https://about.gitlab.com/jobs/", "verified": true },
+    { "name": "Automattic", "ats_type": "greenhouse", "board_token": "automatticcareers", "careers_url": "https://automattic.com/work-with-us/", "verified": true },
+    { "name": "Atlassian", "ats_type": "manual", "board_token": null, "careers_url": "https://www.atlassian.com/company/careers/all-jobs", "verified": true, "note": "Workday-based, no documented public JSON API" },
+    { "name": "Zapier", "ats_type": "ashby", "board_token": "zapier", "careers_url": "https://zapier.com/jobs", "verified": true },
+    { "name": "Deel", "ats_type": "ashby", "board_token": "deel", "careers_url": "https://www.deel.com/careers", "verified": true },
+    { "name": "Chargebee", "ats_type": "greenhouse", "board_token": "chargebee", "careers_url": "https://www.chargebee.com/careers/", "verified": false, "note": "Best-guess token, confirm on first run" },
+    { "name": "Freshworks", "ats_type": "manual", "board_token": null, "careers_url": "https://careers.smartrecruiters.com/freshworks", "verified": true, "note": "SmartRecruiters - could add as a 4th ATS type later" },
+    { "name": "Zoho", "ats_type": "manual", "board_token": null, "careers_url": "https://www.zoho.com/careers/", "verified": true, "note": "Custom in-house ATS (Zoho Recruit), no public API" },
+    { "name": "Razorpay", "ats_type": "greenhouse", "board_token": "razorpaysoftwareprivatelimited", "careers_url": "https://razorpay.com/careers/", "verified": true },
+    { "name": "BrowserStack", "ats_type": "manual", "board_token": null, "careers_url": "https://www.browserstack.com/careers", "verified": true, "note": "Workday (browserstack.wd3.myworkdayjobs.com)" },
+    { "name": "Atlan", "ats_type": "ashby", "board_token": "atlan", "careers_url": "https://atlan.com/careers/", "verified": true },
+    { "name": "Postman", "ats_type": "greenhouse", "board_token": "postman", "careers_url": "https://www.postman.com/careers/", "verified": true },
+    { "name": "Stripe", "ats_type": "greenhouse", "board_token": "stripe", "careers_url": "https://stripe.com/jobs", "verified": true },
+    { "name": "Shopify", "ats_type": "manual", "board_token": null, "careers_url": "https://www.shopify.com/careers", "verified": true, "note": "SmartRecruiters (jobs.smartrecruiters.com/Shopify)" },
+    { "name": "Canonical", "ats_type": "greenhouse", "board_token": "canonical", "careers_url": "https://canonical.com/careers/all", "verified": true },
+    { "name": "GitHub", "ats_type": "manual", "board_token": null, "careers_url": "https://www.github.careers/careers-home", "verified": true, "note": "Custom Microsoft-integrated portal, no public JSON API" },
+    { "name": "MongoDB", "ats_type": "greenhouse", "board_token": "mongodb", "careers_url": "https://www.mongodb.com/careers", "verified": true },
+    { "name": "Twilio", "ats_type": "greenhouse", "board_token": "twilio", "careers_url": "https://www.twilio.com/en-us/company/jobs", "verified": true },
+    { "name": "HashiCorp", "ats_type": "manual", "board_token": null, "careers_url": "https://www.hashicorp.com/en/careers", "verified": true, "note": "Now IBM-owned, postings route through careers.ibm.com" },
+    { "name": "Elastic", "ats_type": "greenhouse", "board_token": "elastic", "careers_url": "https://www.elastic.co/careers", "verified": true },
+    { "name": "Grafana Labs", "ats_type": "greenhouse", "board_token": "grafanalabs", "careers_url": "https://grafana.com/about/careers/", "verified": true },
+    { "name": "CleverTap", "ats_type": "lever", "board_token": "clevertap", "careers_url": "https://clevertap.com/careers/", "verified": true },
+    { "name": "Upstox", "ats_type": "manual", "board_token": null, "careers_url": "https://upstox.com/careers/", "verified": true, "note": "ATS provider unclear, appears custom" },
+    { "name": "Dream11", "ats_type": "manual", "board_token": null, "careers_url": "https://dream11.hire.trakstar.com/jobs", "verified": true, "note": "Trakstar, not a standard board type" },
+    { "name": "Cockroach Labs", "ats_type": "greenhouse", "board_token": "cockroachlabs", "careers_url": "https://www.cockroachlabs.com/careers/jobs/", "verified": true },
+    { "name": "Supabase", "ats_type": "ashby", "board_token": "supabase", "careers_url": "https://supabase.com/careers", "verified": false, "note": "Best-guess token, confirm on first run" },
+    { "name": "Toptal", "ats_type": "manual", "board_token": null, "careers_url": "https://www.toptal.com/careers", "verified": true, "note": "Freelance talent network, not a conventional job board" }
+  ]
+}
