@@ -14,7 +14,7 @@ export default async function BlogPage() {
     <div className="space-y-8">
       <div>
         <h1 className="comment-label text-xs mb-1">{"//writing"}</h1>
-        <p className="text-sm text-retro/60 font-mono">
+        <p className="text-base text-retro/70 font-sans">
           thoughts on systems, experimentation, and what I&apos;m learning.
         </p>
       </div>

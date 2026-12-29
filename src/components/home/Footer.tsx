@@ -18,7 +18,7 @@ export default function Footer() {
             className="text-terminal-muted hover:text-retro transition-colors"
             aria-label="GitHub"
           >
-            <Github className="w-4 h-4" />
+            <Github className="w-[18px] h-[18px]" />
           </Link>
           <Link
             href="https://linkedin.com/in/mehulparekh1"
@@ -27,14 +27,14 @@ export default function Footer() {
             className="text-terminal-muted hover:text-retro transition-colors"
             aria-label="LinkedIn"
           >
-            <Linkedin className="w-4 h-4" />
+            <Linkedin className="w-[18px] h-[18px]" />
           </Link>
           <Link
             href="mailto:mehulparekh144@gmail.com"
             className="text-terminal-muted hover:text-retro transition-colors"
             aria-label="Email"
           >
-            <Mail className="w-4 h-4" />
+            <Mail className="w-[18px] h-[18px]" />
           </Link>
         </div>
       </div>

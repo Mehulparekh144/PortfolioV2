@@ -20,8 +20,8 @@ export default function BlogCard({ post }: { post: BlogPostMeta }) {
               {post.readTime}
             </span>
           </div>
-          <p className="text-xs font-mono text-terminal-comment mb-3 leading-relaxed">
-            {"// "}{post.description}
+          <p className="text-sm font-sans text-terminal-comment mb-3 leading-relaxed">
+            <span className="font-mono">{"// "}</span>{post.description}
           </p>
           <div className="flex items-center justify-between">
             <div className="flex flex-wrap gap-1.5">

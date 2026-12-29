@@ -37,7 +37,7 @@ export default function ProjectCard({
               rel="noopener noreferrer"
               className="p-1.5 -m-1.5 text-terminal-muted hover:text-retro transition-colors"
             >
-              <Github className="w-3.5 h-3.5" />
+              <Github className="w-4 h-4" />
             </Link>
           ))}
           {deploy && (
@@ -48,13 +48,13 @@ export default function ProjectCard({
               rel="noopener noreferrer"
               className="p-1.5 -m-1.5 text-terminal-muted hover:text-retro transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-4 h-4" />
             </Link>
           )}
         </div>
       </div>
-      <p className="text-xs font-mono text-terminal-comment mb-3 leading-relaxed">
-        {"// "}{desc}
+      <p className="text-sm font-sans text-terminal-comment mb-3 leading-relaxed">
+        <span className="font-mono">{"// "}</span>{desc}
       </p>
       <div className="flex flex-wrap gap-1.5">
         {tech.map((t) => (

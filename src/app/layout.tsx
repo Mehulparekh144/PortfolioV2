@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers/provider";
 import TopBar from "@/components/TopBar";
@@ -77,6 +77,13 @@ const jetbrainsMono = JetBrains_Mono({
 	variable: "--font-mono",
 });
 
+const bricolageGrotesque = Bricolage_Grotesque({
+	subsets: ["latin"],
+	display: "swap",
+	variable: "--font-sans",
+	adjustFontFallback: false, // Next 14.0.0 has no size data for this font
+});
+
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
@@ -134,6 +141,7 @@ export default function RootLayout({
 				className={cn(
 					"min-h-screen antialiased bg-terminal-bg text-retro",
 					jetbrainsMono.variable,
+					bricolageGrotesque.variable,
 					"font-mono",
 				)}
 			>

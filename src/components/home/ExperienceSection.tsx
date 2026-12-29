@@ -37,13 +37,13 @@ export default function ExperienceSection() {
                   </div>
                 </div>
                 {entry.bullets && (
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {entry.bullets.map((bullet, j) => (
                       <li
                         key={j}
-                        className="text-xs font-mono text-retro/65 flex gap-2 leading-relaxed"
+                        className="text-sm font-sans text-retro/75 flex gap-2 leading-relaxed"
                       >
-                        <span className="text-terminal-comment shrink-0 mt-0.5">●</span>
+                        <span className="font-mono text-xs leading-6 text-terminal-comment shrink-0">●</span>
                         <span>
                           {bullet.split("**").map((text, k) =>
                             k % 2 ? (
