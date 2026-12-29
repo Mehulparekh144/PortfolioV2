@@ -1,0 +1,179 @@
+---
+title: "How I AI’d my first year at Instagram: 8 things that helped me build faster with AI"
+date: "2026-12-28"
+description: "Eight habits from a year of coding with AI at Instagram that help me ship faster."
+tags: ["ai", "developer-tools", "workflow"]
+---
+
+A year of coding with AI at Instagram left me with eight habits that help me ship faster. Here they are.
+
+*Written with AI assistance. These are my personal working rules; the links point to open-source tools and references you can adapt.*
+
+## 1. Give review more reasoning than writing
+
+I’ll happily give a model more reasoning time to review a change than to write it. Once the design is settled and split into testable pieces, each with a check, a lighter model can usually write the code.
+
+I save the strongest models for questioning those decisions. A bad assumption in the plan shapes every edit after it.
+
+## 2. Build a harness that picks the model for each step
+
+My *harness* decides which model gets the next step, how hard it thinks, what it can change, and what evidence it returns. Build yours around tools you already use. The part worth owning is the handoff, so you can switch models mid-PR without losing decisions.
+
+The loop runs on its own. Unless the critic model passes the work, it goes back: the author revises and the critic checks again. I don’t carry feedback between the two. If they still disagree after two rechecks, it comes to me. Otherwise I only approve the plan once it passes.
+
+<Diagram
+  name="ai-harness"
+  height="362"
+  alt="The harness has two automated loops. The planner writes a plan and a critic from the opposite model family reviews it. If the critic fails the plan, the planner revises it and the critic checks again, at most twice before I step in. When the critic passes the plan and I approve it, a lighter model implements it. A reviewer from the opposite family to the code author then reviews the code. If the review fails, the code is fixed and rechecked, at most twice before I step in. When it passes, it is handed off."
+  caption="the harness · 6 phases, 2 automated critic loops"
+/>
+
+**Max** means the highest reasoning effort a model offers.
+
+| Phase | Model and effort | What I want back |
+| --- | --- | --- |
+| Plan | Claude Opus or Codex at max | PR boundaries, dependencies, unresolved decisions, and a check for each risky assumption. |
+| Critique the plan | A fresh subagent from the opposite model family at max | The weakest assumption, how it could fail, and a way to test it. |
+| Revise | Original planner at max | A revised plan that addresses each objection before I approve it. |
+| Implement | A lighter model or the same model at lower effort | One independently testable change at a time, with results from the verification tools. |
+| Review the code | A fresh subagent at max, from the family opposite the **code author** | Findings against the actual patch, including interactions between PRs. |
+| Fix and recheck | Lower effort for focused fixes, max for independent review | A rerun of the affected checks and a reviewer’s verdict on unresolved findings. |
+
+The key rule: if Opus writes the code, Codex reviews it, and vice versa.
+
+For new features and high-risk changes, fresh Opus and Codex reviewers each critique the whole plan, then the final code, without seeing each other’s notes. Routine changes skip this round.
+
+Open-source starting points: [OpenCode](https://github.com/anomalyco/opencode) for agent roles, [pstack](https://github.com/cursor/plugins/tree/main/pstack) for model selection and independent critique, and the [Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc) for cross-model review.
+
+## 3. Build verification tools the next model can run
+
+When I catch myself pasting output between agents, I’ve become the test infrastructure. That’s where I build a tool.
+
+A **fast check** runs after every edit; a **full check** runs before handoff. A fast pass never replaces the full one.
+
+Every check reports:
+
+- **What ran:** revision, build, config, command.
+- **What it saw:** expected vs. actual, and pass, fail, or not run.
+- **What it can’t prove:** its limits and where the evidence lives.
+
+For example, a report on a draft-autosave change could look like this:
+
+```text
+check:        full
+build:        a1b2c3d, staging config
+ran:          npm test && npm run e2e
+expected:     draft survives a refresh
+actual:       draft survives a refresh
+result:       PASS
+can't prove:  two tabs editing the same draft
+evidence:     artifacts/autosave/run-14.log
+```
+
+The “can’t prove” line matters most: the next model inherits evidence, not the previous model’s confidence.
+
+Open-source building blocks: [just](https://github.com/casey/just) for repeatable commands, [pre-commit](https://github.com/pre-commit/pre-commit) for automatic checks, [Playwright](https://github.com/microsoft/playwright) for browser verification, and [Showboat](https://github.com/simonw/showboat) for rerunnable evidence.
+
+## 4. Give every loop a stopping condition
+
+I used to raise reasoning effort after two failed fixes. Often that just paid more for the same guess. Now the agent first names what both attempts assumed, which turns a third guess into a test.
+
+For example, say two fixes for a lost draft both assumed the save never reached the server. Before a third fix, the agent reads the stored draft. If the draft there is correct, the bug is in loading, and both fixes were aimed at the wrong half.
+
+Every loop has an explicit exit:
+
+| Loop | What repeats | When it stops |
+| --- | --- | --- |
+| Debugging | Reproduce the failure, isolate a cause, change one thing, rerun the same check. | The check passes. After two failed fixes that share an assumption, test that assumption before editing again. If the cause stays unclear, hand the evidence to a fresh model. |
+| Build and test | Fix the first relevant failure, rerun the narrow check, then run the affected suite. | Required checks pass, or the agent identifies a blocker it can’t resolve. A check that never ran stays unverified. |
+| Plan critique | The planner answers each objection, then the critic checks the plan again. | The critic passes the plan. After two automatic rechecks, any remaining disagreement comes to me. |
+| Code review | Group duplicate findings, fix them together, rerun affected checks, and return the patch to the reviewers. | Reviewers confirm the serious findings are resolved. After two automatic rechecks, any remaining disagreement comes to me. |
+
+<Diagram
+  name="debugging-loop"
+  height="262"
+  alt="The debugging loop: reproduce the failure, isolate a cause, change one thing, rerun the check. A pass ends the loop. After the first failed fix, go back to isolating a cause. After any later failed fix, test the assumption the fixes shared. If that finds the cause, change one thing and rerun the check. If the cause is still unclear, hand the evidence to a fresh model."
+  caption="the debugging loop · every path has an exit"
+/>
+
+Open-source skills: [Diagnosing Bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md), [Cursor Team Kit’s loop-on-ci](https://github.com/cursor/plugins/tree/main/cursor-team-kit), and [pstack’s Attack the Premise](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md).
+
+## 5. Use a task graph when work spans PRs
+
+A checklist says what’s left. A task graph tells agents **what can start now**.
+
+Each task has one owner, a boundary, an acceptance check, and a recorded result, with dependencies only where one task truly needs another. Up to four agents work in parallel, each claiming a task first. Shared code gets one writer, and a chain of dependent PRs stays with one owner.
+
+<Diagram
+  name="task-graph"
+  height="284"
+  alt="An example task graph for draft autosave. The draft schema is done. The save API, the cleanup job and the feature flag are each claimed by one agent. Editor autosave waits for the save API and the feature flag. Rollout waits for editor autosave."
+  caption="example task graph · purple is claimed, dashed is blocked, gray is done"
+/>
+
+At handoff, the next agent resumes from the blocker instead of me rebuilding context from old chats. A single self-contained PR skips the graph.
+
+Open-source starting points: [Matt Pocock’s to-tickets](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) for splitting work and [Beads](https://github.com/gastownhall/beads) for dependencies, claims, and ready tasks.
+
+## 6. Follow ten PR rules that save rework
+
+These are rules I follow on every PR. The links go to related open-source references.
+
+1. **Define what the check can’t prove.** Name the expected result, a check that could fail, and its blind spot before editing.\
+   *Why:* I can challenge the test before the agent builds around it.\
+   *Related:* [TDD, on what each test misses](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md)
+
+2. **Remove only the fix.** Keep the regression test, confirm it fails for the right reason, restore the fix, and rerun.\
+   *Why:* I know the test can catch the original bug.\
+   *Related:* [Verification Before Completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
+
+3. **Pair a negative assertion with a positive one.** Prove the test reached the intended state before checking what’s absent.\
+   *Why:* A test can’t pass just because it never reached the relevant code.
+
+4. **Trace state ownership across retries.** Identify who knows whether an operation completed and what survives partial failure.\
+   *Why:* I can review duplicate execution and recovery together.\
+   *Related:* [Make Operations Idempotent](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-make-operations-idempotent/SKILL.md)
+
+5. **Assume the next PR never merges.** Each PR must build, pass its checks, and be safe on its own parent.\
+   *Why:* The final branch can’t hide a broken intermediate step.\
+   *Related:* [Small changes](https://google.github.io/eng-practices/review/developer/small-cls.html)
+
+6. **Ship a helper with its first caller.** Keep the tests with the behavior they cover.\
+   *Why:* Reviewers can judge the abstraction against real usage.\
+   *Related:* [Small changes, on usage and tests](https://google.github.io/eng-practices/review/developer/small-cls.html)
+
+7. **Review in full at the start and finish.** For intermediate self-reviews, inspect the edits and affected callers. Start the first pass while automated checks run.\
+   *Why:* I avoid rereading unchanged code without losing the final end-to-end review.\
+   *Related:* [Git range-diff](https://git-scm.com/docs/git-range-diff)
+
+8. **Pin both sides of visual evidence.** Compare the actual parent with the latest revision. Recheck build identity and assets after a rebase.\
+   *Why:* I can reuse valid recordings without comparing the wrong builds.\
+   *Related:* [PR evidence template](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md)
+
+9. **Audit invisible behavior separately.** Trace the old path’s side effects in order and verify each important one with a test or trace.\
+   *Why:* Matching recordings alone can’t establish that a refactor preserved behavior.\
+   *Related:* [Differential debugging](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md)
+
+10. **Draw the runtime path once.** Mark additions and removals on the same diagram. Explain who’s affected and how hard the change is to reverse.\
+   *Why:* Reviewers can see exactly where behavior diverges.\
+   *Related:* [Mermaid](https://github.com/mermaid-js/mermaid) · [PR skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md)
+
+My PR budget is about 300 changed lines of handwritten production code. At 400 I split, unless that leaves an unsafe intermediate step. Line count budgets review time; it never measures risk.
+
+## 7. Load skills on demand
+
+I keep one versioned rules file ([AGENTS.md](https://agents.md), synced across tools with [Ruler](https://github.com/intellectronica/ruler)) and load skills only when a task needs them.
+
+| When | Open-source skills worth borrowing |
+| --- | --- |
+| Design | [Grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) · [Grill with Docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md) · [To Spec](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md) · [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) |
+| Implementation | [TDD](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) · [Cursor Team Kit’s deslop](https://github.com/cursor/plugins/tree/main/cursor-team-kit) |
+| Handoff | [pstack’s teach](https://github.com/cursor/plugins/tree/main/pstack) · [SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) · [Humanizer](https://github.com/blader/humanizer) |
+
+## 8. Keep improving the harness
+
+When the same mistake shows up twice, I have the agent propose an executable check. A script beats reminding every model. [Retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) helps spot these.
+
+I also have agents audit the rules: score each rule’s overhead from 0 to 10, flag contradictions, and cut steps that duplicate a check.
+
+After every PR I ask: **where did it need my attention?** Judgment is worth my time. Shuttling information, rerunning checks, or tracking what’s unblocked is the next thing to automate.

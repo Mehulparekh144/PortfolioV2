@@ -46,3 +46,20 @@ test("experience bullets render **text** as bold", async () => {
   assert.match(page, /<strong[^>]*>two production iOS features<\/strong>/);
   assert.ok(!page.includes("**"));
 });
+
+const POST = "/blog/first-year-at-instagram-with-ai";
+
+test("the post renders its tables, diagrams and share image", async () => {
+  const page = await html(POST);
+  assert.equal(page.match(/<table/g)?.length, 3);
+  assert.equal(attr(page, /property="og:image" content="([^"]+)"/), `${SITE}/og.png`);
+  const diagrams = [...page.matchAll(/<img[^>]*src="(\/blog\/[^"]+\.svg)"/g)].map((m) => m[1]);
+  assert.equal(diagrams.length, 3);
+  for (const src of diagrams) assert.match(await html(src), /prefers-reduced-motion/);
+});
+
+// `npm test` builds in Los Angeles time, where a local-time format shows the day before.
+test("post dates do not shift in US time zones", async () => {
+  assert.match(await html(POST), /December 28, 2026/);
+  assert.match(await html("/blog"), /Dec 28, 2026/);
+});

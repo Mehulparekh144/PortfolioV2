@@ -1,7 +1,7 @@
 # Portfolio V2 — Handoff Doc
 
-**Last updated:** 2026-06-14  
-**Session:** Initial redesign + SEO + bug fixes  
+**Last updated:** 2026-12-28  
+**Session:** First blog post + Meta experience update  
 **Repo:** github.com/Mehulparekh144/PortfolioV2  
 **Live:** https://mehulparekh.vercel.app
 
@@ -46,7 +46,11 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 - **Frontmatter:** `title`, `date` (YYYY-MM-DD), `description`, `tags[]`, `readTime`
 - **Routes:** `/blog` (list), `/blog/[slug]` (post)
 - **Auth:** implicit — only git push access = only owner can publish
-- **No posts yet** — empty state shows `// no posts yet`
+- **Tables:** `remark-gfm` is on, so Markdown tables work. `blog/[slug]/page.tsx` wraps each table in a horizontal scroll box for mobile.
+- **Images:** put post images in `public/blog/`
+- **Animated diagrams:** use `<Diagram name="..." height="..." alt="..." caption="..." />` in MDX (`src/components/blog/Diagram.tsx`). The SVG animates itself (SMIL). Give moving parts `class="m"`. Reduced motion and the pause button (`#still`) hide them.
+- **Share image:** a page that sets its own `openGraph` or `twitter` replaces the layout's object, so it must set `images` again.
+- **Posts:** `first-year-at-instagram-with-ai.mdx` (2026-12-28). Source is a Claude Doc. The post has extra content that is not in the doc: the automated critic loop, 3 examples and 3 SVG diagrams in `public/blog/` (`ai-harness`, `debugging-loop`, `task-graph`).
 
 ### Animations
 - `src/lib/animations.ts` — shared Framer Motion variants (`fadeUp`, `staggerContainer`, `charReveal`)
@@ -71,16 +75,21 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 - **BorderBeam** uses `requestAnimationFrame` to move a radial-gradient glow around the border element. Not CSS-only (the CSS approach rendered as a solid gradient block).
 - **Profile picture removed** by user request.
 - **Stat pills removed** from hero (were Meta-specific metrics — user wanted them gone).
+- **Post dates use UTC.** `new Date("YYYY-MM-DD")` is UTC midnight, so US time zones showed the day before. Keep `timeZone: "UTC"` in `BlogCard.tsx` and `blog/[slug]/page.tsx`.
+- **Meta bullets replaced (2026-12-28)** with shorter resume text. `**text**` in a bullet renders bold.
+- **Canonical and `og:url`** are `"./"` in `layout.tsx`, so each page points to itself.
+- **Text colors** `terminal.muted` and `terminal.comment` were made lighter to pass WCAG AA (4.5:1). The same values are in `globals.css`.
 - **Domain:** `mehulparekh.vercel.app` — hardcoded in `layout.tsx`, `sitemap.ts`, `robots.ts`, `blog/[slug]/page.tsx`.
 
 ---
 
 ## What's Left / Nice To Haves
 
-- [ ] Write first real blog post (add `.mdx` to `src/content/blog/`)
+- [ ] Add a real, shareable result or story to the post
+- [ ] Stock Portfolio and Job Linker have no GitHub link, because the repos returned 404. Add the links to `projects.json` if the repos become public
 - [ ] Submit sitemap to Google Search Console
 - [ ] Verify OG image at opengraph.xyz once deployed
-- [ ] Consider adding a `og.png` generation route using `next/og` for blog posts (currently blog posts inherit the global OG image)
+- [ ] Consider adding a `og.png` generation route using `next/og` for blog posts (currently blog posts use the global `og.png`)
 - [ ] Update `src/data/experience.ts` bullets if role/project details change at Meta
 - [ ] Add more projects to `src/data/projects.json` as they ship
 
@@ -92,6 +101,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 npm install
 npm run dev       # localhost:3000
 npm run build     # production build check
+npm test          # builds, starts the site and checks the pages (stop `npm run dev` first)
 ```
 
 ## How To Add a Blog Post
