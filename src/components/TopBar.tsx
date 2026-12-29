@@ -28,7 +28,7 @@ export default function TopBar() {
             href="mailto:mehulparekh144@gmail.com"
             className="flex items-center gap-1.5 hover:text-retro/80 transition-colors"
           >
-            <Mail className="w-3 h-3" />
+            <Mail className="w-4 h-4" />
             <span className="comment-label">{"//contact"}</span>
             <span>mehulparekh144@gmail.com</span>
           </a>
@@ -39,13 +39,13 @@ export default function TopBar() {
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 hover:text-retro/80 transition-colors"
           >
-            <Github className="w-3 h-3" />
+            <Github className="w-4 h-4" />
             <span className="comment-label">{"//github"}</span>
             <span>Mehulparekh144</span>
           </a>
           <span className="text-terminal-border">|</span>
           <span className="flex items-center gap-1.5">
-            <MapPin className="w-3 h-3" />
+            <MapPin className="w-4 h-4" />
             <span className="comment-label">{"//location"}</span>
             <span>remote</span>
           </span>
@@ -63,7 +63,7 @@ export default function TopBar() {
               )}
               <Link
                 href={link.href}
-                className={`text-xs font-mono transition-colors px-1 ${
+                className={`text-sm font-mono transition-colors px-1 ${
                   isActive
                     ? "text-retro"
                     : "text-terminal-muted hover:text-retro/80"

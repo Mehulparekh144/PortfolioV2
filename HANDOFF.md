@@ -1,7 +1,7 @@
 # Portfolio V2 — Handoff Doc
 
-**Last updated:** 2026-12-28  
-**Session:** First blog post + Meta experience update  
+**Last updated:** 2026-12-29  
+**Session:** Font and icon refresh  
 **Repo:** github.com/Mehulparekh144/PortfolioV2  
 **Live:** https://mehulparekh.vercel.app
 
@@ -12,7 +12,10 @@
 Full redesign of Mehul's Next.js portfolio from scratch. Previous version was outdated (reflected internship/student era). New version reflects his current role as SWE at Meta on Instagram Interactive Media.
 
 ### Design System
-- **Font:** JetBrains Mono throughout (via `next/font/google`, CSS var `--font-mono`)
+- **Fonts:** JetBrains Mono (`font-mono`, the default) for headings, labels, dates and tags. Bricolage Grotesque (`font-sans`) for paragraphs, bullets and card descriptions. It has no italic, so the browser slants the normal letters. Both load via `next/font/google` in `layout.tsx`
+- **Text sizes:** paragraphs and blog text 16px, bullets and card descriptions 14px, labels 12px
+- **Icons:** lucide for the interface (16-18px). `devicons-react` for the skill logos, drawn in the text color. A new skill needs an entry in `logos` in `SkillsSection.tsx`
+- **Site icon:** `public/images/icon.png`, purple mark on `#1a1a1a`, so it shows on dark and light browser tabs
 - **Theme:** Dark only (`#1a1a1a` bg), no toggle
 - **Aesthetic:** Terminal/code style inspired by sammieyisau.dev — `//section-labels`, `<Name>` angle bracket hero, flat borders
 - **Colors:** `terminal.bg`, `terminal.border`, `terminal.muted`, `terminal.comment`, `terminal.accent` (#7c6af7 purple), `terminal.accentBlue` (#4f8ef7)
@@ -26,7 +29,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 | `src/components/home/HeroSection.tsx` | Animated `<Mehul Parekh>` char-by-char reveal, `//about` pitch |
 | `src/components/home/ExperienceSection.tsx` | Grid layout, `Company //role` boxes, BorderBeam on active Meta role |
 | `src/components/home/ProjectsSection.tsx` | 2-col grid, BlurFade stagger |
-| `src/components/home/SkillsSection.tsx` | 3-row pill layout |
+| `src/components/home/SkillsSection.tsx` | 3-row pill layout with small logos |
 | `src/components/home/Footer.tsx` | Minimal — name + icon links |
 | `src/components/ProjectCard.tsx` | Hover lift (`y: -2`), flat border, `// desc` comment style |
 | `src/components/blog/BlogCard.tsx` | Blog post preview card |
@@ -79,6 +82,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 - **Meta bullets replaced (2026-12-28)** with shorter resume text. `**text**` in a bullet renders bold.
 - **Canonical and `og:url`** are `"./"` in `layout.tsx`, so each page points to itself.
 - **Text colors** `terminal.muted` and `terminal.comment` were made lighter to pass WCAG AA (4.5:1). The same values are in `globals.css`.
+- **PR screenshots** are in the git ref `refs/pr-assets/screenshots`, not in a branch, so Vercel does not deploy them. Keep the ref: the PR images load from it.
 - **Domain:** `mehulparekh.vercel.app` — hardcoded in `layout.tsx`, `sitemap.ts`, `robots.ts`, `blog/[slug]/page.tsx`.
 
 ---

@@ -47,14 +47,14 @@ export default function HeroSection() {
         className="space-y-3"
       >
         <p className="comment-label text-xs mb-2">{"//about"}</p>
-        <p className="text-sm text-retro/70 leading-relaxed max-w-2xl">
+        <p className="font-sans text-base text-retro/75 leading-relaxed max-w-2xl">
           I&apos;m a product-oriented engineer who uses AI to take ideas from{" "}
           <span className="text-retro/90 font-semibold">0 to 1</span> and{" "}
           <span className="text-retro/90 font-semibold">1 to 100</span> —
           building fast, measuring what matters, and shipping things people
           actually use.
         </p>
-        <p className="text-sm text-retro/70 leading-relaxed max-w-2xl">
+        <p className="font-sans text-base text-retro/75 leading-relaxed max-w-2xl">
           Currently at Meta driving retention and social connection through
           Interactive Media on Instagram. Previously co-oped at Curriculum
           Associates. 4.0 GPA MS CS at Northeastern. I write here about what

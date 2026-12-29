@@ -47,6 +47,13 @@ test("experience bullets render **text** as bold", async () => {
   assert.ok(!page.includes("**"));
 });
 
+test("every skill except SQL and Hack shows a logo", async () => {
+  const page = (await html("/")).replace(/<script[\s\S]*?<\/script>/g, "");
+  const skills = page.slice(page.indexOf("//languages"), page.indexOf("<footer"));
+  assert.equal(skills.match(/<svg/g)?.length, 21);
+  for (const name of ["SQL", "Hack"]) assert.match(skills, new RegExp(`<span[^>]*>${name}</span>`));
+});
+
 const POST = "/blog/how-i-used-ai-this-year";
 
 test("the post renders its tables, diagrams and share image", async () => {

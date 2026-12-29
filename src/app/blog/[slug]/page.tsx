@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <div className="space-y-3">
         <p className="comment-label text-xs">{"//post"}</p>
-        <h1 className="text-2xl font-mono font-bold text-retro leading-snug">
+        <h1 className="text-2xl md:text-3xl font-mono font-bold text-retro leading-tight tracking-tight">
           {post.title}
         </h1>
         <div className="flex items-center gap-4 flex-wrap">
@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <div className="section-divider" />
 
-      <article className="prose prose-sm max-w-none font-mono leading-relaxed">
+      <article className="prose max-w-none font-sans prose-headings:font-mono prose-h2:text-xl prose-h3:text-lg prose-figcaption:font-mono prose-figcaption:text-xs">
         <MDXRemote
           source={post.content}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
