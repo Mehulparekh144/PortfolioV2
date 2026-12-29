@@ -88,3 +88,8 @@ test("post dates do not shift in US time zones", async () => {
   assert.match(await html(POST), /December 28, 2026/);
   assert.match(await html("/blog"), /Dec 28, 2026/);
 });
+
+test("the post loads the visitor analytics code", async () => {
+  const scripts = (await html(POST)).match(/\/_next\/static\/chunks\/app\/layout-[^"\\]+\.js/);
+  assert.match(await html(scripts[0]), /\/_vercel\/insights\/script\.js/);
+});

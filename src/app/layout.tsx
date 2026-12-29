@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Providers } from "@/components/providers/provider";
@@ -151,6 +152,7 @@ export default function RootLayout({
 						{children}
 					</div>
 				</Providers>
+				<Analytics />
 			</body>
 		</html>
 	);

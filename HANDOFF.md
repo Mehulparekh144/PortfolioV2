@@ -56,6 +56,10 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 - **Share image:** a page that sets its own `openGraph` or `twitter` replaces the layout's object, so it must set `images` again.
 - **Posts:** `how-i-used-ai-this-year.mdx` (2026-12-28). Source is a Claude Doc. The post has extra content that is not in the doc: the automated critic loop, 3 examples and 3 SVG diagrams in `public/blog/` (`ai-harness`, `debugging-loop`, `task-graph`).
 
+### Analytics
+- Vercel Web Analytics: `<Analytics />` in `layout.tsx` counts page views on every page. No cookies.
+- It sends data only after Web Analytics is enabled for the project in the Vercel dashboard. See the views there, under Analytics.
+
 ### Animations
 - `src/lib/animations.ts` — shared Framer Motion variants (`fadeUp`, `staggerContainer`, `charReveal`)
 - Lenis smooth scroll initialized in `src/components/providers/provider.tsx`
