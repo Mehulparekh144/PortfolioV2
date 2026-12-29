@@ -47,7 +47,7 @@ test("experience bullets render **text** as bold", async () => {
   assert.ok(!page.includes("**"));
 });
 
-const POST = "/blog/how-i-use-ai-this-year";
+const POST = "/blog/how-i-used-ai-this-year";
 
 test("the post renders its tables, diagrams and share image", async () => {
   const page = await html(POST);
