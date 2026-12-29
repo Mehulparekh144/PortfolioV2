@@ -50,7 +50,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 - **Images:** put post images in `public/blog/`
 - **Animated diagrams:** use `<Diagram name="..." height="..." alt="..." caption="..." />` in MDX (`src/components/blog/Diagram.tsx`). The SVG animates itself (SMIL). Give moving parts `class="m"`. Reduced motion and the pause button (`#still`) hide them.
 - **Share image:** a page that sets its own `openGraph` or `twitter` replaces the layout's object, so it must set `images` again.
-- **Posts:** `first-year-at-instagram-with-ai.mdx` (2026-12-28). Source is a Claude Doc. The post has extra content that is not in the doc: the automated critic loop, 3 examples and 3 SVG diagrams in `public/blog/` (`ai-harness`, `debugging-loop`, `task-graph`).
+- **Posts:** `first-year-at-work-with-ai.mdx` (2026-12-28). Source is a Claude Doc. The post has extra content that is not in the doc: the automated critic loop, 3 examples and 3 SVG diagrams in `public/blog/` (`ai-harness`, `debugging-loop`, `task-graph`).
 
 ### Animations
 - `src/lib/animations.ts` — shared Framer Motion variants (`fadeUp`, `staggerContainer`, `charReveal`)
