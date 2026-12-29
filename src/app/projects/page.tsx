@@ -11,7 +11,7 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
-        <p className="comment-label text-xs">{"//all-projects"}</p>
+        <h1 className="comment-label text-xs">{"//all-projects"}</h1>
         <Link
           href="/"
           className="text-xs font-mono text-terminal-muted hover:text-retro transition-colors"

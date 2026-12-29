@@ -13,7 +13,7 @@ export default async function BlogPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="comment-label text-xs mb-1">{"//writing"}</p>
+        <h1 className="comment-label text-xs mb-1">{"//writing"}</h1>
         <p className="text-sm text-retro/60 font-mono">
           thoughts on systems, experimentation, and what I&apos;m learning.
         </p>

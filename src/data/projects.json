@@ -85,9 +85,7 @@
 			"desc": "A Java Swing desktop app for creating and managing stock portfolios with value tracking and transaction logging.",
 			"tech": ["Java", "Swing"],
 			"img": "/stock_portfolio.png",
-			"git": [
-				"https://github.com/Mehulparekh144/Stock-Portfolio-Management-System.git"
-			]
+			"git": []
 		},
 		{
 			"name": "MovieBuzz",
@@ -139,7 +137,7 @@
 				"TailwindCSS"
 			],
 			"img": "/joblinker.png",
-			"git": ["https://github.com/Mehulparekh144/Jobdeployer"]
+			"git": []
 		},
 		{
 			"name": "Airglobe",

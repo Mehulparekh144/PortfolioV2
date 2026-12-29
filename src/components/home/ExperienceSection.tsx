@@ -44,7 +44,15 @@ export default function ExperienceSection() {
                         className="text-xs font-mono text-retro/65 flex gap-2 leading-relaxed"
                       >
                         <span className="text-terminal-comment shrink-0 mt-0.5">●</span>
-                        <span>{bullet}</span>
+                        <span>
+                          {bullet.split("**").map((text, k) =>
+                            k % 2 ? (
+                              <strong key={k} className="font-semibold text-retro/90">{text}</strong>
+                            ) : (
+                              text
+                            )
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>

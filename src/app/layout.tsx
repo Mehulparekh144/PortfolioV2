@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		locale: "en_US",
-		url: BASE_URL,
+		url: "./",
 		siteName: "Mehul Parekh",
 		title: "Mehul Parekh — Software Engineer at Meta",
 		description:
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 		},
 	},
 	alternates: {
-		canonical: BASE_URL,
+		canonical: "./",
 	},
 };
 

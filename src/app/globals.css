@@ -5,7 +5,7 @@
 :root {
 	--foreground-rgb: 232, 232, 232;
 	--background-rgb: 26, 26, 26;
-	--color-comment: #5a5a6e;
+	--color-comment: #8a8aa3;
 	--color-accent: #7c6af7;
 	--color-accent-blue: #4f8ef7;
 }
@@ -80,17 +80,21 @@ html.lenis body {
 	--tw-prose-body: #c8c8c8;
 	--tw-prose-headings: #e8e8e8;
 	--tw-prose-lead: #a0a0a0;
-	--tw-prose-links: #7c6af7;
+	--tw-prose-links: #9385ff;
 	--tw-prose-bold: #e8e8e8;
-	--tw-prose-counters: #6b6b6b;
-	--tw-prose-bullets: #5a5a6e;
+	--tw-prose-counters: #8f8f8f;
+	--tw-prose-bullets: #8a8aa3;
 	--tw-prose-hr: #2a2a2a;
 	--tw-prose-quotes: #c8c8c8;
 	--tw-prose-quote-borders: #2a2a2a;
-	--tw-prose-captions: #6b6b6b;
+	--tw-prose-captions: #8f8f8f;
 	--tw-prose-code: #e8e8e8;
 	--tw-prose-pre-code: #e8e8e8;
 	--tw-prose-pre-bg: #222222;
 	--tw-prose-th-borders: #2a2a2a;
 	--tw-prose-td-borders: #2a2a2a;
+}
+
+.prose pre code {
+	font-size: inherit;
 }

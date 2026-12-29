@@ -5,7 +5,7 @@ export interface ExperienceEntry {
   dateRange: string;
   type: "work" | "education";
   active?: boolean;
-  bullets?: string[];
+  bullets?: string[]; // **text** renders bold
   detail?: string;
 }
 
@@ -18,10 +18,14 @@ export const experiences: ExperienceEntry[] = [
     type: "work",
     active: true,
     bullets: [
-      "Built server-side in-app engagement rendering & targeting engine for Instagram Stories 2×2 grid — ~5% CTR, +5% WAU@D30 lift",
-      "Designed ML-powered affinity profile system integrating LLM cluster signals for real-time personalization",
-      "Built multi-reward selection & ranking service to prioritize collectible rewards per impression based on user state",
-      "Owned experimentation stack across 10+ launches: holdouts, progressive rollouts, D1/D14/D30 retention tracking",
+      "Core engineer who built and shipped interactive re-engagement units across Instagram Feed, Stories, and Reels (client + server), contributing to a **measurable lift in 30-day retention**",
+      "Ramped from zero iOS experience to shipping **two production iOS features**, using AI coding agents to learn a large codebase and ship sooner",
+      "Built iOS platform pieces for interactive content: a **real-time transport client**, a native share sheet with reliable \"Sent\" feedback, and launch routing that opens directly into content",
+      "Started and drove an iOS modernization effort: audited a large codebase, **migrated Objective-C classes to Swift** and several views to a declarative layout framework, and built a team progress dashboard",
+      "Proposed and ran an A/B test of two audience-targeting models; the interest-cluster model **improved click-through rate and registration conversion**, and shipped",
+      "Led an iOS + server **REST to GraphQL migration** of a messaging send path; a non-inferiority A/B test caught latency and success-rate regressions before full rollout; also addressed rate-limit errors behind a large share of the endpoint's server errors",
+      "Diagnosed a session-ID mismatch across server renderers and shared components that broke promotion-to-conversion joins; **restored end-to-end funnel attribution**",
+      "Built AI developer tooling: a **self-improving on-call AI agent** (21 code changes, 9 landed)",
     ],
   },
   {
@@ -32,8 +36,8 @@ export const experiences: ExperienceEntry[] = [
     type: "work",
     bullets: [
       "Designed cross-platform ranking & progression system for avatar achievements across Instagram, Horizon, and VR",
-      "Led A/B testing segmenting 300K+ users into three groups — 6% increase in DAU for static ranking variant",
-      "Developed backend services in Hack using internal Meta APIs for real-time quest tracking at scale",
+      "Led large-scale A/B testing across three user groups — measurable increase in DAU for static ranking variant",
+      "Developed backend services in Hack for real-time quest tracking at scale",
     ],
   },
   {
