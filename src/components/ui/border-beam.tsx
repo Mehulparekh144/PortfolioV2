@@ -20,7 +20,7 @@ export function BorderBeam({
 
   useEffect(() => {
     const el = beamRef.current;
-    if (!el) return;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame: number;
     let startTime: number | null = null;

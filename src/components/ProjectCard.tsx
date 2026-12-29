@@ -27,14 +27,15 @@ export default function ProjectCard({
     >
       <div className="flex items-start justify-between gap-4 mb-2">
         <h3 className="font-mono font-semibold text-sm text-retro/90">{name}</h3>
-        <div className="flex gap-2 shrink-0">
+        <div className="flex gap-3 shrink-0">
           {git?.map((gitUrl) => (
             <Link
               key={gitUrl}
               href={gitUrl}
+              aria-label={`${name} on GitHub`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-terminal-muted hover:text-retro transition-colors"
+              className="p-1.5 -m-1.5 text-terminal-muted hover:text-retro transition-colors"
             >
               <Github className="w-3.5 h-3.5" />
             </Link>
@@ -42,9 +43,10 @@ export default function ProjectCard({
           {deploy && (
             <Link
               href={deploy}
+              aria-label={`${name} live site`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-terminal-muted hover:text-retro transition-colors"
+              className="p-1.5 -m-1.5 text-terminal-muted hover:text-retro transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
@@ -58,7 +60,7 @@ export default function ProjectCard({
         {tech.map((t) => (
           <span
             key={t}
-            className="border border-terminal-border text-xs font-mono text-retro/50 px-1.5 py-0.5 rounded-sm"
+            className="border border-terminal-border text-xs font-mono text-retro/60 px-1.5 py-0.5 rounded-sm"
           >
             {t}
           </span>

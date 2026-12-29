@@ -5,11 +5,11 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 const skills = [
   {
     label: "//languages",
-    items: ["Java", "TypeScript", "Go", "Python", "SQL", "Hack"],
+    items: ["Java", "TypeScript", "Go", "Python", "SQL", "Hack", "Swift"],
   },
   {
     label: "//backend & infra",
-    items: ["Spring Boot", "Next.js", "Node.js", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS"],
+    items: ["Spring Boot", "Next.js", "Node.js", "GraphQL", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS"],
   },
   {
     label: "//tools & testing",
