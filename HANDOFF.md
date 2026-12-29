@@ -30,6 +30,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 | `src/components/home/Footer.tsx` | Minimal — name + icon links |
 | `src/components/ProjectCard.tsx` | Hover lift (`y: -2`), flat border, `// desc` comment style |
 | `src/components/blog/BlogCard.tsx` | Blog post preview card |
+| `src/app/not-found.tsx` | 404 page, for every unknown address |
 | `src/components/AnimatedSection.tsx` | `useInView` scroll-reveal wrapper (client) |
 | `src/components/ui/border-beam.tsx` | Custom `requestAnimationFrame` beam traveling around border |
 | `src/components/ui/blur-fade.tsx` | MagicUI-style blur+fade entrance animation |

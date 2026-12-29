@@ -41,6 +41,24 @@ test("every project repo link has an accessible name", async () => {
   for (const link of links) assert.match(link, /aria-label="[^"]+ on GitHub"/);
 });
 
+for (const path of ["/nope", "/blog/nope"]) {
+  test(`${path} returns a 404 page with a way back`, async () => {
+    const res = await get(path);
+    assert.equal(res.status, 404);
+    const page = await res.text();
+    assert.match(page, /<h1[^>]*>Page not found<\/h1>/);
+    assert.match(page, /<title>[^<]*not found \| Mehul Parekh<\/title>/);
+    assert.match(page, /<a [^>]*href="\/"[^>]*>[^<]*\/\/home/);
+    assert.match(page, /name="robots" content="noindex"/);
+  });
+}
+
+test("/favicon.ico is served", async () => {
+  const res = await get("/favicon.ico");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /^image\//);
+});
+
 test("experience bullets render **text** as bold", async () => {
   const page = (await html("/")).replace(/<script[\s\S]*?<\/script>/g, "");
   assert.match(page, /<strong[^>]*>two production iOS features<\/strong>/);
