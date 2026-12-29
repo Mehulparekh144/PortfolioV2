@@ -28,7 +28,7 @@ export default function BlogCard({ post }: { post: BlogPostMeta }) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border border-terminal-border text-xs font-mono text-retro/50 px-1.5 py-0.5 rounded-sm"
+                  className="border border-terminal-border text-xs font-mono text-retro/60 px-1.5 py-0.5 rounded-sm"
                 >
                   {tag}
                 </span>
@@ -39,6 +39,7 @@ export default function BlogCard({ post }: { post: BlogPostMeta }) {
                 year: "numeric",
                 month: "short",
                 day: "numeric",
+                timeZone: "UTC",
               })}
             </span>
           </div>

@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { Diagram } from "@/components/blog/Diagram";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -29,11 +31,13 @@ export async function generateMetadata({ params }: Props) {
         publishedTime: post.date,
         authors: ["Mehul Parekh"],
         tags: post.tags,
+        images: ["/og.png"],
       },
       twitter: {
         card: "summary_large_image",
         title: post.title,
         description: post.description,
+        images: ["/og.png"],
       },
     };
   } catch {
@@ -71,6 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
               year: "numeric",
               month: "long",
               day: "numeric",
+              timeZone: "UTC",
             })}
           </span>
           <span className="text-terminal-border">|</span>
@@ -81,7 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="border border-terminal-border text-xs font-mono text-retro/50 px-1.5 py-0.5 rounded-sm"
+                className="border border-terminal-border text-xs font-mono text-retro/60 px-1.5 py-0.5 rounded-sm"
               >
                 {tag}
               </span>
@@ -93,7 +98,21 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="section-divider" />
 
       <article className="prose prose-sm max-w-none font-mono leading-relaxed">
-        <MDXRemote source={post.content} />
+        <MDXRemote
+          source={post.content}
+          options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          components={{
+            Diagram,
+            table: (props) => (
+              <div>
+                <p className="sm:hidden !mb-0 text-xs text-terminal-muted">scroll →</p>
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
+                  <table className="min-w-[560px]" {...props} />
+                </div>
+              </div>
+            ),
+          }}
+        />
       </article>
 
       <div className="section-divider" />
