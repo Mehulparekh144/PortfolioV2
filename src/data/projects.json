@@ -1,13 +1,42 @@
 {
 	"data": [
 		{
+			"name": "m3code",
+			"desc": "One window for coding agents like Claude Code, Codex and OpenCode, with chats, diffs, files and a terminal for each project. In progress: a chief that plans the work and runs a team of agents. Unofficial fork of T3 Code.",
+			"tech": [
+				"Typescript",
+				"AI Agents"
+			],
+			"git": ["https://github.com/Mehulparekh144/m3code"]
+		},
+		{
+			"name": "Vein",
+			"desc": "A browser for Mac that you make your own. Vertical tabs, spaces, split view and a command bar.",
+			"tech": [
+				"Javascript",
+				"Objective-C",
+				"Chromium"
+			],
+			"git": ["https://github.com/Mehulparekh144/vein"],
+			"deploy": "https://getvein.pages.dev/"
+		},
+		{
+			"name": "LocalFlags",
+			"desc": "Feature flags for Next.js that live in your own database, with a dashboard, percentage rollouts and user targeting.",
+			"tech": [
+				"Typescript",
+				"NextJS",
+				"Prisma"
+			],
+			"git": ["https://github.com/Mehulparekh144/localflags"],
+			"deploy": "https://localflags.vercel.app/"
+		},
+		{
 			"name" : "Strata",
-			"desc" : "Strata is a next‑generation, streaming‑first distributed datastore. It combines the speed of in‑memory systems with the durability of Pebble (LSM engine), and exposes Redis‑like primitives over gRPC (RESP support coming soon).",
+			"desc" : "A key-value store with Redis-like strings, lists and JSON documents over gRPC.",
 			"tech": [
 				"Go",
-				"Redis",
 				"gRPC",
-				"RESP",
 				"Pebble"
 			],
 			"git": ["https://github.com/Mehulparekh144/strata"]
@@ -24,6 +53,14 @@
 			],
 			"git": ["https://github.com/Mehulparekh144/haru"],
 			"deploy": "https://bloomwithharu.vercel.app/"
+		},
+		{
+			"name": "go-snake",
+			"desc": "Snake in the terminal, for Linux, macOS and Windows.",
+			"tech": [
+				"Go"
+			],
+			"git": ["https://github.com/Mehulparekh144/go-snake"]
 		},
 		{
 			"name": "Gather",
@@ -137,7 +174,7 @@
 				"TailwindCSS"
 			],
 			"img": "/joblinker.png",
-			"git": []
+			"git": ["https://github.com/Mehulparekh144/JobLinker"]
 		},
 		{
 			"name": "Airglobe",
