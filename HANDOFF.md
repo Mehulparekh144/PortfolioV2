@@ -1,7 +1,7 @@
 # Portfolio V2 — Handoff Doc
 
-**Last updated:** 2026-12-29  
-**Session:** Font and icon refresh  
+**Last updated:** 2026-12-31  
+**Session:** New projects  
 **Repo:** github.com/Mehulparekh144/PortfolioV2  
 **Live:** https://mehulparekh.vercel.app
 
@@ -42,7 +42,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 | File | Purpose |
 |---|---|
 | `src/data/experience.ts` | Typed array of work + education entries |
-| `src/data/projects.json` | All projects (existing, unchanged structure) |
+| `src/data/projects.json` | All projects. The home page shows the first 6, so the order matters. Keep these 6 the same as in the GitHub profile README |
 | `mehul_portfolio_context.md` | Resume context (gitignored, local only) |
 
 ### Blog System
@@ -95,7 +95,7 @@ Full redesign of Mehul's Next.js portfolio from scratch. Previous version was ou
 ## What's Left / Nice To Haves
 
 - [ ] Add a real, shareable result or story to the post
-- [ ] Stock Portfolio and Job Linker have no GitHub link, because the repos returned 404. Add the links to `projects.json` if the repos become public
+- [ ] Stock Portfolio has no GitHub link, because the repo returned 404. Add the link to `projects.json` if the repo becomes public
 - [ ] Submit sitemap to Google Search Console
 - [ ] Verify OG image at opengraph.xyz once deployed
 - [ ] Consider adding a `og.png` generation route using `next/og` for blog posts (currently blog posts use the global `og.png`)
